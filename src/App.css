@@ -1,0 +1,545 @@
+/* =========================
+   Global Reset
+========================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@import url("https://fonts.googleapis.com/css?family=Roboto+Slab:100,300,400,700");
+@import url("https://fonts.googleapis.com/css?family=Raleway:300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i");
+@font-face {
+  font-family: "OnePiece";
+  src: url("./assets/fonts/onepiecefont.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  cursor: none;
+  font-family: "OnePiece", "Roboto Slab", serif;
+}
+
+/* =========================
+   React Root
+========================= */
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.topnav {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px 24px;
+  background: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.topnav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("./assets/wano.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  opacity: 0.8;
+  z-index: 0;
+}
+
+.topnav > * {
+  position: relative;
+  z-index: 1;
+}
+
+.topnav .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topnav .logo img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.topnav .logo span {
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #fff;
+  text-shadow: 2px 2px #000;
+  white-space: nowrap;
+}
+
+/* =========================
+   Nav Links
+========================= */
+.nav-links {
+  display: flex;
+  align-items: flex-start; /* ⬅ move links to top */
+  gap: 12px;
+}
+
+/* Link styling */
+.nav-links a {
+  text-decoration: none;
+  color: #242222;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 6px 12px; /* slightly tighter for top alignment */
+  margin-top: 2px; /* fine-tune vertical position */
+  border-radius: 6px;
+  transition:
+    background-color 0.25s ease,
+    transform 0.2s ease;
+}
+
+/* Hover */
+.nav-links a:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.img-card {
+  width: 500px;
+  height: 240px;
+
+  display: flex; /* image left, text right */
+  align-items: center;
+  gap: 16px;
+
+  padding: 16px;
+
+  background-color: rgba(1, 0, 0, 0.3); /* div opacity ONLY */
+  border: 1px solid #ccc;
+  border-radius: 12px;
+
+  position: absolute;
+  top: 110px;
+  left: 200px;
+}
+
+.img-card__img {
+  width: 120px;
+  height: 120px;
+
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+
+  flex-shrink: 0;
+}
+
+.img-card__content {
+  color: #fff;
+}
+
+.img-card__content h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.img-card__content p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.panel {
+  width: 300px;
+  height: 0;
+  overflow: hidden;
+  background: #1e293b;
+  color: #fff;
+  transition:
+    height 0.4s ease,
+    opacity 0.4s ease;
+  opacity: 0;
+}
+
+.panel--open {
+  height: 120px;
+  opacity: 1;
+}
+.img-card__btn {
+  background-color: white;
+  color: black;
+}
+
+.img-card__btn:hover {
+  background: linear-gradient(to right, #f2a9a9, #e4d5b9);
+  color: white;
+  border: #ccc;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 50px;
+  height: 48px;
+  background-image: url("./assets/miniluffynew.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s ease-out;
+}
+
+.home-hero {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/assets/wano.png");
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.home-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 23, 42, 0.85),
+    rgba(15, 23, 42, 0.65)
+  );
+
+  z-index: 0;
+}
+
+/* Content */
+.home-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: #f9fafb;
+  max-width: 720px;
+  padding: 20px;
+}
+
+/* Title */
+.home-title {
+  font-size: 52px;
+  font-weight: 800;
+  margin-bottom: 16px;
+  color: #f9fafb;
+  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
+}
+
+/* Highlight word */
+.home-title span {
+  color: #f59e0b; /* straw hat gold */
+}
+
+/* Subtitle */
+.home-subtitle {
+  font-size: 18px;
+  line-height: 1.7;
+  opacity: 0.9;
+  margin-bottom: 32px;
+}
+
+/* Button */
+.home-btn {
+  padding: 14px 32px;
+  font-size: 16px;
+  font-weight: 700;
+  max-width: 100%;
+  height: 100px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(to right, #dc2626, #f59e0b);
+  color: #fff;
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.home-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+}
+
+.search-container {
+  width: 490px;
+  display: block;
+  margin: 0 auto;
+}
+
+input#search-bar {
+  margin: 0 auto;
+  width: 100%;
+  height: 45px;
+  padding: 0 20px;
+  font-size: 1rem;
+  border: 1px solid #d0cfce;
+  outline: none;
+  &:focus {
+    border: 1px solid #008abf;
+    transition: 0.35s ease;
+    color: #008abf;
+    &::-webkit-input-placeholder {
+      transition: opacity 0.45s ease;
+      opacity: 0;
+    }
+    &::-moz-placeholder {
+      transition: opacity 0.45s ease;
+      opacity: 0;
+    }
+    &:-ms-placeholder {
+      transition: opacity 0.45s ease;
+      opacity: 0;
+    }
+  }
+}
+
+.search-icon {
+  position: relative;
+  float: right;
+  width: 75px;
+  height: 75px;
+  top: -62px;
+  right: -45px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap; /* 🔑 allows items to move to next row */
+  gap: 30px;
+  padding: 40px;
+  width: 100%;
+  grid-template-columns: repeat(4, 1fr);
+  font-family: "OnePiece", "Roboto Slab", serif;
+}
+
+.card {
+  width: calc(25% - 20px);
+}
+
+.card--1 .card__img,
+.card--1 .card__img--hover {
+  background-image: url("");
+}
+
+.card--2 .card__img,
+.card--2 .card__img--hover {
+  background-image: url("https://images.pexels.com/photos/307008/pexels-photo-307008.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260");
+}
+
+.card__like {
+  width: 18px;
+}
+
+.card__clock {
+  width: 15px;
+  vertical-align: middle;
+  fill: #ad7d52;
+}
+.card__time {
+  font-size: 12px;
+  color: #ad7d52;
+  vertical-align: middle;
+  margin-left: 5px;
+}
+
+.card__clock-info {
+  float: right;
+}
+
+.card__img {
+  visibility: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.card__info-hover {
+  position: absolute;
+  padding: 16px;
+  width: 100%;
+  opacity: 0;
+  top: 0;
+}
+
+.card__img--hover {
+  transition: 0.2s all ease-out;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100%;
+  position: absolute;
+  height: 235px;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  top: 0;
+}
+.card {
+  margin-right: 25px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0, 1);
+  background-color: #fff;
+  width: 33.3%;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0px 13px 10px -7px rgba(0, 0, 0, 0.1);
+  font-family: "OnePiece", "Roboto Slab", serif;
+}
+.card:hover {
+  box-shadow: 0px 30px 18px -8px rgba(0, 0, 0, 0.1);
+  transform: scale(1.1, 1.1);
+}
+
+.card__info {
+  z-index: 2;
+  background-color: #fff;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  padding: 16px 24px 24px 24px;
+}
+
+.card__category {
+  font-family: "OnePiece", "Roboto Slab", serif;
+  text-transform: uppercase;
+  font-size: 15px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  color: #0f0e0e;
+}
+
+.card__title {
+  margin-top: 5px;
+  margin-bottom: 10px;
+  font-family: serif;
+}
+
+.card__by {
+  font-size: 12px;
+  font-family: serif;
+  font-weight: 500;
+}
+
+.card__author {
+  font-weight: 600;
+  text-decoration: none;
+  color: #ad7d52;
+}
+
+.card:hover .card__img--hover {
+  height: 100%;
+  opacity: 0.3;
+}
+
+.card:hover .card__info {
+  background-color: transparent;
+  position: relative;
+}
+
+.card:hover .card__info-hover {
+  opacity: 1;
+}
+
+
+/* chopper card */
+
+.chopper-page {
+  min-height: 180vh;
+  padding: 80px 100px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  overflow-x: hidden;
+}
+
+/* Sticky image */
+.chopper-image {
+  position: sticky;
+  top: 80px;
+
+  transition: transform 0.7s ease;
+  will-change: transform;
+}
+
+/* END STATE: move right + slightly down */
+.chopper-image.at-end {
+  transform: translate(450px, 300px); /* X, Y */
+}
+
+/* Image */
+.chopper-image img {
+  width: 280px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Paragraphs */
+.story {
+  max-width: 720px;
+  margin: 80px auto;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Mobile safety */
+@media (max-width: 768px) {
+  .chopper-page {
+    padding: 40px 20px;
+  }
+
+  .chopper-image.at-end {
+    transform: translate(0, 60px); /* stack nicely */
+  }
+
+  .chopper-image img {
+    width: 220px;
+  }
+}
+
+
+
+
+
