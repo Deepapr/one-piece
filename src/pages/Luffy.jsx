@@ -8,9 +8,9 @@ import franky from "../assets/franky.jpg";
 import jimbei from "../assets/jimbei.jpg";
 import robin from "../assets/robin.jpg";
 import usopp from "../assets/usopp.jpg";
-import { useState, useEffect } from "react";
-import Chopper from "./Chopper";
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import usePointerTilt from "../hooks/usePointerTilt";
 
 function Luffy() {
   const characters = [
@@ -103,13 +103,8 @@ function Luffy() {
   ];
   const [search, setSearch] = useState("");
   const [data, setData] = useState(characters);
-  const [pageload, setPageload] = useState(false);
 
-  useEffect(() => {
-    if (!pageload) {
-      setPageload(true);
-    }
-  });
+  usePointerTilt(".card, .home-btn", data.length);
   
   const handleSearch = () => {
     let tempData = characters.filter((data) => {
@@ -125,6 +120,7 @@ function Luffy() {
   return (
     <div className="characters-container">
       <h1
+        data-reveal
         style={{
           textAlign: "center",
           fontFamily: "OnePiece",
@@ -133,7 +129,7 @@ function Luffy() {
         Characters
       </h1>
       \
-      <div className="luffy-card">
+      <div className="luffy-card" data-reveal style={{ "--delay": "80ms" }}>
         <form className="search-container">
           <input
             type="text"
@@ -151,8 +147,13 @@ function Luffy() {
         </form>
       </div>
       <section className="cards">
-        {data.map((char) => (
-          <article className="card card--1">
+        {data.map((char, index) => (
+          <article
+            key={char.id}
+            className="card card--1"
+            data-reveal
+            style={{ "--delay": `${Math.min(index * 70, 420)}ms` }}
+          >
             <div className="card__info-hover"></div>
             <div
               className="card__img"
